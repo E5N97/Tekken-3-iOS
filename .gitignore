@@ -1,0 +1,29 @@
+# Personal-use project: NOTHING from the disc, and nothing derived from it, goes in git.
+/_ref/
+*.log
+.DS_Store
+
+# Disc images, extracted game files, saves
+*.bin
+*.cue
+*.iso
+*.chd
+*.mcd
+*.mcr
+port/disc/
+port/saves/
+port/.cache/
+port/prepared_disc/
+# Game code translated from the disc (regenerate: see README "Build")
+port/generated/
+port/aot/overlay_captures*.json
+
+# Builds
+port/build*/
+port/psxrecomp/recompiler/build/
+port/psxrecomp/generated/
+*.ipa
+
+# Texture packs
+textures/
+dumps/

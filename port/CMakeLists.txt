@@ -1,0 +1,8 @@
+cmake_minimum_required(VERSION 3.20)
+set(PSXRECOMP_ROOT "${CMAKE_CURRENT_SOURCE_DIR}/psxrecomp" CACHE PATH "Path to psxrecomp")
+if(NOT EXISTS "${PSXRECOMP_ROOT}/runtime/runtime.cmake")
+    message(FATAL_ERROR "psxrecomp runtime missing at ${PSXRECOMP_ROOT}")
+endif()
+project(Tekken3Recomp LANGUAGES C CXX)
+set(T3_ROOT "${CMAKE_CURRENT_SOURCE_DIR}")
+include("${T3_ROOT}/tekken_game.cmake")

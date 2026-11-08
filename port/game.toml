@@ -1,0 +1,91 @@
+# Autofilled by tools/new_project_layout/probe_disc.py from your legal dump.
+# Review before shipping. Runtime quirks / overlay seeds still need hand work.
+
+[game]
+name = "Tekken 3"
+id = "SLUS-00402"
+players = 2
+exe = "disc/SLUS_004.02"
+disc = "disc/Tekken 3 (USA).cue"
+load_address = "0x80010000"
+entry_pc = "0x80079C70"
+text_size = "0x00121000"
+stack_base = "0x801FFFF0"
+
+# Digests are for data Track 01 (first BINARY FILE / TRACK 01).
+[prepare_disc]
+out_dir = "disc"
+bin_name = "Tekken 3 (USA) (Track 1).bin"
+cue_name = "Tekken 3 (USA).cue"
+boot_exe = "SLUS_004.02"
+known_sizes = [632532768]
+known_md5 = [
+  "42c63a4674f569de7b1be95d7332cde2",
+]
+known_sha1 = [
+  "68f32a8657376cb4d4504c160fd5e8ae4a4f18d6",
+]
+known_crc32 = [
+  "8131af42",
+]
+
+[recompiler]
+seeds = "seeds/ghidra_funcs.txt"
+out_dir = "generated"
+strict = true
+
+[runtime]
+window_title = "Tekken 3 Recompiled"
+memcard_dir = "saves"
+overlay_cache = true
+
+[video]
+renderer = "opengl"
+aspect_ratio = "4:3"
+internal_resolution = "720p"
+# Fights and menus are 480 lines: scales count from that.
+resolution_reference_lines = 480
+
+[controller]
+default_mode = "digital"
+
+# Online mount gate: digests + track count + optional TOC fingerprint
+# (see docs/NETPLAY.md).
+[netplay]
+require_cue = true
+required_tracks = 3
+required_disc_fp = "d6179326b7eaaccf6de7e1f6bda382be57ee87221f9425dc9401639171f56c19"
+
+# Widescreen (mod tekken3.widescreen requests the screen's shape): frames that use the GTE
+# count as gameplay, so fights draw native-wide while menus and movies stay 4:3.
+[widescreen]
+gte_game_mode = true
+
+# Widen the game's own screen-extent culls so the stage fills the side margins (psxrecomp-analyze
+# --scan-widescreen found 3 GTE functions with the signature; Tekken 3 draws 368/512 wide).
+[widescreen.cull]
+auto_screen_x = true
+screen_w_imms = ["0x100", "0x101", "0x170", "0x171", "0x200", "0x201"]
+screen_h_imms = ["0xC0", "0xC1", "0xFF", "0x100", "0x101"]
+# The stage polygons (read from the disassembly of the three builders: quads at 0x8006CC98, triangles at
+# 0x8006CDEC, quads again at 0x8006CED8): each polygon's projected corners are looked up in the GTE output table and
+# the polygon is dropped only when all of them are off one side of the 368-wide screen. Left: `bgez x, keep` for
+# each corner; right: `addi x, x, -368` then `bltz x, keep`. Widened by the live margin (identity at 4:3), every
+# builder keeps the polygons in the revealed bands (only the first was widened before: triangles and the third
+# builder's quads popped at the edges).
+bgez_sites = ["0x8006CD18", "0x8006CD20", "0x8006CD28", "0x8006CD30",
+              "0x8006CE20", "0x8006CE28", "0x8006CE30",
+              "0x8006CF58", "0x8006CF60", "0x8006CF68", "0x8006CF70"]
+bias_lower_sites = ["0x8006CD40", "0x8006CD48", "0x8006CD50", "0x8006CD58",
+                    "0x8006CE40", "0x8006CE48", "0x8006CE50",
+                    "0x8006CF80", "0x8006CF88", "0x8006CF90", "0x8006CF98"]
+# The stage's 6x6 block grid is drawn only inside a view wedge (func_8006D95C: two rays at yaw +/- half of a0 across
+# the grid, the blocks between marked). a0 is a whole angle (600; 780 on stage type 6) that the function halves, so
+# angle_full widens each as twice its widened half: blocks in the revealed bands are drawn (they popped before).
+angle_full = true
+[[widescreen.cull.angle]]
+address = "0x8006D1C4"
+expected = "0x24040258"  # addiu a0, zero, 600
+[[widescreen.cull.angle]]
+address = "0x8006D24C"
+expected = "0x2404030C"  # addiu a0, zero, 780

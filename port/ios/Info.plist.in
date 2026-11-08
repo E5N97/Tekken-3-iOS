@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <key>CFBundleDevelopmentRegion</key><string>en</string>
+    <key>CFBundleExecutable</key><string>@T3_IOS_EXE@</string>
+    <key>CFBundleIdentifier</key><string>@T3_IOS_BUNDLE_ID@</string>
+    <key>CFBundleName</key><string>Tekken 3</string>
+    <key>CFBundleDisplayName</key><string>Tekken 3</string>
+    <key>CFBundlePackageType</key><string>APPL</string>
+    <key>CFBundleShortVersionString</key><string>@T3_IOS_APP_VERSION@</string>
+    <key>CFBundleVersion</key><string>@T3_IOS_APP_BUILD@</string>
+    <key>CFBundleSupportedPlatforms</key><array><string>iPhoneOS</string></array>
+    <key>LSRequiresIPhoneOS</key><true/>
+    <key>MinimumOSVersion</key><string>26.0</string>
+    <key>UIDeviceFamily</key><array><integer>1</integer><integer>2</integer></array>
+    <key>CADisableMinimumFrameDurationOnPhone</key><true/>
+    <key>UIRequiresFullScreen</key><true/>
+    <key>UIStatusBarHidden</key><true/>
+    <key>UIViewControllerBasedStatusBarAppearance</key><false/>
+    <key>UILaunchScreen</key><dict/>
+    <key>UISupportedInterfaceOrientations</key>
+    <array><string>UIInterfaceOrientationLandscapeLeft</string><string>UIInterfaceOrientationLandscapeRight</string></array>
+    <key>UISupportedInterfaceOrientations~ipad</key>
+    <array><string>UIInterfaceOrientationLandscapeLeft</string><string>UIInterfaceOrientationLandscapeRight</string></array>
+    <key>CFBundleIcons</key>
+    <dict><key>CFBundlePrimaryIcon</key><dict><key>CFBundleIconFiles</key>
+    <array><string>Icon-29</string><string>Icon-40</string><string>Icon-60</string></array>
+    <key>UIPrerenderedIcon</key><false/></dict></dict>
+    <key>CFBundleIcons~ipad</key>
+    <dict><key>CFBundlePrimaryIcon</key><dict><key>CFBundleIconFiles</key>
+    <array><string>Icon-29</string><string>Icon-40</string><string>Icon-76</string><string>Icon-83.5</string></array>
+    <key>UIPrerenderedIcon</key><false/></dict></dict>
+    <key>UIApplicationSupportsIndirectInputEvents</key><true/>
+    <key>LSSupportsGameMode</key><true/>
+    <key>GCSupportsControllerUserInteraction</key><true/>
+    <key>GCSupportedGameControllers</key>
+    <array><dict><key>ProfileName</key><string>ExtendedGamepad</string></dict></array>
+    <key>NSLocalNetworkUsageDescription</key><string>Versus on two devices finds the other player's iPhone or iPad nearby.</string>
+    <key>NSBonjourServices</key><array><string>_presence._tcp</string></array>
+    <key>NSBluetoothAlwaysUsageDescription</key><string>Versus on two devices can connect to the other player over Bluetooth.</string>
+    <key>UIFileSharingEnabled</key><true/>
+    <key>LSSupportsOpeningDocumentsInPlace</key><true/>
+</dict>
+</plist>

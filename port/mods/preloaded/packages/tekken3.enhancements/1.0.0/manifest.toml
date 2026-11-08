@@ -1,0 +1,64 @@
+format_version = 5
+id = "tekken3.enhancements"
+version = "1.0.0"
+name = "Tekken 3 HD"
+author = "tekken3-ios"
+description = "Widescreen at the screen's own shape, and a per-frame machine-state hash for desync debugging. Neither changes game logic."
+resolver = "declarative"
+save_compatibility = "shared"
+
+[[target]]
+game_id = "SLUS-00402"
+
+[[feature]]
+id = "widescreen"
+name = "Widescreen"
+description = "Native-wide presentation: the stage drawn out to the screen's shape. Movies and menus stay 4:3."
+group = "Visual"
+default_enabled = true
+
+[[plugin]]
+feature = "widescreen"
+id = "tekken3.widescreen"
+
+[[option]]
+feature = "widescreen"
+id = "aspect"
+label = "Aspect"
+description = "The screen's own shape, 16:9 or 4:3."
+type = "choice"
+default = "screen"
+
+[[option.choice]]
+value = "screen"
+label = "Fit screen"
+
+[[option.choice]]
+value = "16:9"
+label = "16:9"
+
+[[option.choice]]
+value = "4:3"
+label = "4:3"
+
+[[feature]]
+id = "state-hash"
+name = "State hash"
+description = "Hashes RAM, VRAM, SPU, CD-ROM and CPU state every frame (lockstep versus compares it; T3_STATE_HASH_LOG=<file> writes it)."
+group = "Debug"
+default_enabled = true
+
+[[plugin]]
+feature = "state-hash"
+id = "tekken3.state-hash"
+
+[[feature]]
+id = "versus"
+name = "Versus (two devices)"
+description = "Lockstep versus between two devices, each with its own disc: only controller inputs travel. Inert until a session starts."
+group = "Multiplayer"
+default_enabled = true
+
+[[plugin]]
+feature = "versus"
+id = "tekken3.versus"
