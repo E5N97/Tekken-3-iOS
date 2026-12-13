@@ -5239,6 +5239,23 @@ static int device_claimed_by_other(int self_slot, SDL_JoystickID inst) {
     return 0;
 }
 
+/* The seat (0-based) of a Helix Play Together guest's pad, named
+ * "Helix Player N" by Helix; -1 for any other controller. */
+static int helix_player_seat(int index, SDL_JoystickID inst) {
+#if defined(PSX_SDL3)
+    (void)index;
+    const char* name = SDL_GetJoystickNameForID(inst);  /* the device's own name, not the mapping's */
+#else
+    (void)inst;
+    const char* name = SDL_JoystickNameForIndex(index);
+#endif
+    int n = 0;
+    if (name && std::sscanf(name, "Helix Player %d", &n) == 1 &&
+        n >= 1 && n <= PSX_MAX_PLAYERS)
+        return n - 1;
+    return -1;
+}
+
 /* Open the SDL controller whose GUID matches p.guid. If no exact GUID match
  * exists (e.g. a different physical unit of the same model, or Steam's virtual
  * pad at an unpredictable slot), fall back to the first controller not already
@@ -5256,6 +5273,15 @@ static void open_player(PlayerInput& p, int self_slot) {
         /* Development seats may explicitly choose the same physical pad.
          * Auto/fallback allocation still reserves a separate device per seat. */
         SDL_JoystickID inst = SDL_JoystickGetDeviceInstanceID(i);
+        /* A Play Together guest's pad (Helix names it "Helix Player N") is
+         * seated by its number only: handing it out in order put player 2's
+         * pad in the host's seat when the host had no controller. */
+        const int helix_seat = helix_player_seat(i, inst);
+        if (helix_seat >= 0 && helix_seat != self_slot) continue;
+        if (helix_seat == self_slot && !device_claimed_by_other(self_slot, inst)) {
+            chosen = i;
+            break;
+        }
         bool shared = false;
 #if !defined(PSX_NO_DEBUG_TOOLS)
         shared = PSXRecompV4::launcher_controller_can_share(
